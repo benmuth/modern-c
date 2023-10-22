@@ -2,27 +2,43 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int array_size = 40;
+int range = 100;
+int graph_scale = 30;
 
 double *calc_graph() {
-    double *a = malloc(array_size * sizeof(double));
+    double *a = malloc(range * sizeof(double));
 
-    int offset = array_size / 2;
-    int scaling_factor = array_size / 10;
-    for (int i = 0; i < array_size; i++) {
-        double d_i = (double)(i - offset);
-        double x = cos(d_i / scaling_factor);
-        a[i] = x;
+    int x_offset = range / 2;
+    int scaling_factor = range / 20;
+    for (int i = 0; i < range; i++) {
+        double x = (double)(i - x_offset);
+        double y = cos(x / scaling_factor);
+        // double y = x / scaling_factor;
+        a[i] = y;
     }
 
     return a;
 }
 
 void print_graph(double a[]) {
-    for (int i = 0; i < array_size; i++) {
-        int y_val = abs((int)floor(a[i] * 30));
-        for (int j = 0; j < y_val; j++) {
-            printf("#");
+    for (int i = 0; i < range; i++) {
+        int y_val = (int)floor(a[i] * graph_scale);
+        if (i == range / 2) {
+            printf("-----------------------------------------------------------"
+                   "-------------------");
+            printf("\n");
+            continue;
+        }
+        // printf("normal val: %f \t scaled val: %d\n", a[i], y_val);
+        for (int j = -graph_scale; j < graph_scale; j++) {
+            // printf("j: %d", j);
+            if (j == 0) {
+                printf("|");
+            } else if (j < y_val || j > y_val) {
+                printf(" ");
+            } else {
+                printf("#");
+            }
         }
         printf("\n");
     }
