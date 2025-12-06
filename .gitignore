@@ -1,0 +1,20 @@
+# Compiled binaries
+*.o
+*.out
+*.exe
+*.elf
+a.out
+
+# Exclude executable files without extensions (common in C projects)
+# Add specific binary names here
+derivatives
+getting-started
+bad
+heron
+
+# Or use a more general pattern - uncomment if needed:
+# **/[!.]*
+# !*.c
+# !*.h
+# !Makefile
+# !*.md

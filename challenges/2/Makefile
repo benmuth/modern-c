@@ -1,3 +1,3 @@
 derivatives: derivatives.c
-	gcc -g -Wall -lm derivatives.c -o derivatives
+	clang -g -Wall -lm derivatives.c -o derivatives
 
