@@ -8,7 +8,6 @@
 double *merge(double list_a[], int list_a_len, double list_b[],
               int list_b_len) {
   int size = list_a_len + list_b_len;
-  // TODO: don't leak this
   double *buffer = calloc(size, sizeof(double));
 
   for (int i = 0, j = 0; i + j < size;) {
@@ -59,6 +58,8 @@ void merge_sort(double *input, int len) {
   for (int i = 0; i < first_half_len + second_half_len; i++) {
     input[i] = res[i];
   }
+
+  free(res);
 }
 
 void print_list(double *input, int len) {
