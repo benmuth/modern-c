@@ -92,7 +92,7 @@ void test_merge(double *a, int a_len, double *b, int b_len) {
   test_sorted(res, total_len);
 }
 
-int main(int argv, char **argc) {
+int main(int argc, char **argv) {
   double input[] = {6.7, 1.4, 5.8, 8.3, 4.4, 9.2, 3.6};
   int len = sizeof(input) / sizeof(double);
   print_list(input, len);
