@@ -90,6 +90,7 @@ void test_merge(double *a, int a_len, double *b, int b_len) {
   printf("\n");
 
   test_sorted(res, total_len);
+  free(res);
 }
 
 int main(int argc, char **argv) {
