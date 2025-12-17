@@ -1,9 +1,14 @@
-void merge_sort(double *input, int len);
+enum dir {
+  ASC,
+  DES,
+};
 
-double *merge(double *list_a, int list_a_len, double *list_b, int list_b_len);
+void merge_sort(double *input, int len, enum dir d);
 
-void test_sorted(double *a, int len);
+double *merge_double(double *list_a, int list_a_len, double *list_b, int list_b_len, enum dir d);
 
-void test_merge(double *a, int a_len, double *b, int b_len);
+void test_sorted_double(double *a, int len, enum dir d);
+
+void test_merge_double(double *a, int a_len, double *b, int b_len, enum dir d);
 
 // double *fill_with_data(double input[]);
